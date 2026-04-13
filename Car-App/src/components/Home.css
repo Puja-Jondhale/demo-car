@@ -5,162 +5,172 @@
 }
 
 html, body, #root {
-  width: 100%;
   height: 100%;
+  background: black;
 }
 
-.main {
-  width: 100%;
-  overflow-x: hidden;
-}
-
-/* HERO SECTION */
+/* HERO */
 .hero {
   position: relative;
-  width: 100%;
   height: 100vh;
   overflow: hidden;
-  perspective: 2500px; /* stronger 3D effect */
+  perspective: 2000px;
 }
 
-/* SLIDES */
+/* SLIDE */
 .slide {
-  position: absolute;
-  width: 100vw;
-  height: 100vh;
-  object-fit: cover;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  transition: opacity 0.5s ease, transform 0.8s ease;
-  z-index: 1;
-}
-
-.slide.active {
-  opacity: 1;
-  z-index: 2;
-  animation: float 3s ease-in-out infinite alternate; /* faster float */
-}
-
-/* 3D FLOAT */
-@keyframes float {
-  from { transform: scale(1) translateZ(0); }
-  to { transform: scale(1.07) translateZ(80px); } /* deeper 3D */
-}
-
-/* LEFT ANIMATION */
-.left { transform: translateX(-400px) rotateY(-35deg); }
-.left.active { animation: leftIn 0.5s forwards; }
-@keyframes leftIn { to { transform: translateX(0) rotateY(0); } }
-
-/* UP ANIMATION */
-.up { transform: translateY(-400px) rotateX(35deg); }
-.up.active { animation: topIn 0.5s forwards; }
-@keyframes topIn { to { transform: translateY(0) rotateX(0); } }
-
-/* SPLIT */
-.split { clip-path: inset(0 50% 0 50%); }
-.split.active { animation: splitOpen 0.6s forwards; }
-@keyframes splitOpen { to { clip-path: inset(0 0 0 0); } }
-
-/* CIRCLE */
-.circle { clip-path: circle(0% at 50% 50%); }
-.circle.active { animation: circleOpen 0.7s forwards; }
-@keyframes circleOpen { to { clip-path: circle(150% at 50% 50%); } }
-
-/* OVERLAY */
-.overlay {
   position: absolute;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.4);
-  z-index: 5;
+  opacity: 0;
+  transform-style: preserve-3d;
 }
 
+/* IMAGE */
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ACTIVE */
+.slide.active {
+  opacity: 1;
+}
+
+/* ========================= */
+/* 🔥 3D ANIMATIONS */
+/* ========================= */
+
+/* LEFT 3D ROTATE */
+.a1 {
+  transform: translateX(-120%) rotateY(-60deg);
+}
+.a1.active {
+  animation: a1In 1s forwards;
+}
+@keyframes a1In {
+  to {
+    transform: translateX(0) rotateY(0);
+  }
+}
+
+/* TOP DROP */
+.a2 {
+  transform: translateY(-120%) rotateX(60deg);
+}
+.a2.active {
+  animation: a2In 1s forwards;
+}
+@keyframes a2In {
+  to {
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+/* SIDE SLIDE */
+.a3 {
+  transform: translateX(120%) rotateY(60deg);
+}
+.a3.active {
+  animation: a3In 1s forwards;
+}
+@keyframes a3In {
+  to {
+    transform: translateX(0) rotateY(0);
+  }
+}
+
+/* CIRCLE ZOOM */
+.a4 {
+  transform: scale(0) rotate(180deg);
+}
+.a4.active {
+  animation: a4In 1s forwards;
+}
+@keyframes a4In {
+  to {
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* ========================= */
 /* CONTENT */
+/* ========================= */
+
 .content {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-  text-align: center;
+  bottom: 10%;
+  left: 5%;
   color: white;
+  z-index: 10;
+  max-width: 600px;
 }
 
-.content h1 { font-size: 3.5rem; }
-.content h2 { color: #ccc; }
-.price { color: cyan; font-size: 1.6rem; margin: 10px 0; }
+.content h1 {
+  font-size: 3rem;
+}
+
+.content h2 {
+  color: #ccc;
+}
+
+.price {
+  color: cyan;
+  margin: 10px 0;
+  font-size: 1.3rem;
+}
 
 /* SPECS */
 .specs {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
+  margin-top: 10px;
 }
+
 .specs div {
-  background: rgba(255,255,255,0.1);
-  padding: 10px 15px;
+  background: rgba(255,255,255,0.12);
+  padding: 8px 12px;
   border-radius: 20px;
+  backdrop-filter: blur(6px);
 }
 
-/* EXTRA INFO */
-.info {
-  padding: 80px 20px;
-  background: #111;
-  text-align: center;
-}
-.cards {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-top: 30px;
-}
-.card {
-  background: #222;
-  padding: 20px 30px;
-  border-radius: 10px;
-  transition: 0.3s;
-}
-.card:hover { transform: translateY(-10px) scale(1.05); }
+/* ========================= */
+/* 📱 MOBILE FIX (IMPORTANT) */
+/* ========================= */
 
-/* MOBILE RESPONSIVE */
 @media (max-width: 768px) {
 
   .hero {
-    height: 100vh;
-    perspective: 1800px; /* maintain depth on mobile */
+    perspective: none;
   }
 
-  .slide {
-    width: 100vw;
-    height: 100vh;
-    object-fit: contain;
-    transform: none !important;
-    clip-path: none !important;
-    top: 0;
-    left: 0;
-  }
-
-  .slide.active {
-    animation: floatMobile 3s ease-in-out infinite alternate;
-  }
-
-  @keyframes floatMobile {
-    0% { transform: scale(1) translateZ(0); }
-    100% { transform: scale(1.04) translateZ(40px); } /* subtle 3D */
+  .slide img {
+    object-fit: contain; /* FULL CAR VISIBLE */
+    background: black;
   }
 
   .content {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    padding: 0 10px;
+    bottom: 5%;
+    left: 5%;
+    max-width: 90%;
   }
-  .content h1 { font-size: 2rem; }
-  .content h2 { font-size: 1rem; }
-  .price { font-size: 1.2rem; }
-  .specs { flex-direction: column; gap: 8px; }
+
+  .content h1 {
+    font-size: 1.6rem;
+  }
+
+  .content h2 {
+    font-size: 1rem;
+  }
+
+  .specs {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .specs div {
+    font-size: 0.85rem;
+  }
 }
