@@ -11,104 +11,102 @@ html, body, #root {
 
 /* HERO */
 .hero {
-  position: relative;
   height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
   overflow: hidden;
-  perspective: 2000px;
 }
 
-/* SLIDE */
-.slide {
-  position: absolute;
+/* CAROUSEL */
+.carousel {
+  position: relative;
   width: 100%;
   height: 100%;
-  opacity: 0;
+}
+
+/* CARD */
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 65%;
+  height: 70%;
   transform-style: preserve-3d;
+
+  opacity: 0;
+  transition: all 1s ease;
 }
 
 /* IMAGE */
-.slide img {
+.card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 20px;
+}
+
+/* OVERLAY */
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.6),
+    rgba(0,0,0,0.1)
+  );
 }
 
 /* ACTIVE */
-.slide.active {
+.card.active {
+  transform: translate(-50%, -50%) scale(1) rotateY(0deg);
   opacity: 1;
+  z-index: 3;
 }
 
-/* ========================= */
-/* 🔥 3D ANIMATIONS */
-/* ========================= */
-
-/* LEFT 3D ROTATE */
-.a1 {
-  transform: translateX(-120%) rotateY(-60deg);
-}
-.a1.active {
-  animation: a1In 1s forwards;
-}
-@keyframes a1In {
-  to {
-    transform: translateX(0) rotateY(0);
-  }
+/* LEFT */
+.card.left {
+  transform: translate(-110%, -50%) scale(0.8) rotateY(30deg);
+  opacity: 0.4;
+  z-index: 2;
 }
 
-/* TOP DROP */
-.a2 {
-  transform: translateY(-120%) rotateX(60deg);
-}
-.a2.active {
-  animation: a2In 1s forwards;
-}
-@keyframes a2In {
-  to {
-    transform: translateY(0) rotateX(0);
-  }
+/* RIGHT */
+.card.right {
+  transform: translate(10%, -50%) scale(0.8) rotateY(-30deg);
+  opacity: 0.4;
+  z-index: 2;
 }
 
-/* SIDE SLIDE */
-.a3 {
-  transform: translateX(120%) rotateY(60deg);
-}
-.a3.active {
-  animation: a3In 1s forwards;
-}
-@keyframes a3In {
-  to {
-    transform: translateX(0) rotateY(0);
-  }
+/* HIDDEN */
+.card.hidden {
+  opacity: 0;
 }
 
-/* CIRCLE ZOOM */
-.a4 {
-  transform: scale(0) rotate(180deg);
-}
-.a4.active {
-  animation: a4In 1s forwards;
-}
-@keyframes a4In {
-  to {
-    transform: scale(1) rotate(0);
-  }
-}
-
-/* ========================= */
 /* CONTENT */
-/* ========================= */
-
 .content {
   position: absolute;
-  bottom: 10%;
+  bottom: 8%;
   left: 5%;
   color: white;
-  z-index: 10;
-  max-width: 600px;
+  max-width: 400px;
+
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
 }
 
+.card.active .content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TEXT */
 .content h1 {
-  font-size: 3rem;
+  font-size: 2.2rem;
 }
 
 .content h2 {
@@ -117,23 +115,21 @@ html, body, #root {
 
 .price {
   color: cyan;
-  margin: 10px 0;
-  font-size: 1.3rem;
+  margin: 8px 0;
 }
 
 /* SPECS */
 .specs {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 10px;
+  gap: 8px;
 }
 
-.specs div {
+.specs span {
   background: rgba(255,255,255,0.12);
-  padding: 8px 12px;
+  padding: 6px 10px;
   border-radius: 20px;
-  backdrop-filter: blur(6px);
+  font-size: 0.8rem;
 }
 
 /* ========================= */
@@ -143,11 +139,27 @@ html, body, #root {
 @media (max-width: 768px) {
 
   .hero {
-    perspective: none;
+    perspective: none; /* remove 3D distortion */
   }
 
-  .slide img {
-    object-fit: contain; /* FULL CAR VISIBLE */
+  .card {
+    width: 95%;
+    height: 60%;
+  }
+
+  /* ❌ Hide side cards */
+  .card.left,
+  .card.right {
+    display: none;
+  }
+
+  /* ✅ Show only active */
+  .card.active {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .card img {
+    object-fit: contain; /* FULL CAR visible */
     background: black;
   }
 
@@ -158,7 +170,7 @@ html, body, #root {
   }
 
   .content h1 {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
   }
 
   .content h2 {
@@ -167,10 +179,9 @@ html, body, #root {
 
   .specs {
     flex-direction: column;
-    gap: 6px;
   }
 
-  .specs div {
-    font-size: 0.85rem;
+  .specs span {
+    font-size: 0.75rem;
   }
 }

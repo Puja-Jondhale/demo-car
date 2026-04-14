@@ -13,8 +13,7 @@ const slides = [
     hp: "450 HP",
     torque: "550 Nm",
     fuel: "Petrol",
-    transmission: "Automatic",
-    anim: "a1"
+    transmission: "Automatic"
   },
   {
     img: "/car-7.avif",
@@ -27,8 +26,7 @@ const slides = [
     hp: "600 HP",
     torque: "650 Nm",
     fuel: "Petrol",
-    transmission: "Manual",
-    anim: "a2"
+    transmission: "Manual"
   },
   {
     img: "/pic-5.avif",
@@ -41,8 +39,7 @@ const slides = [
     hp: "480 HP",
     torque: "570 Nm",
     fuel: "Hybrid",
-    transmission: "Automatic",
-    anim: "a3"
+    transmission: "Automatic"
   },
   {
     img: "/pic-7.avif",
@@ -55,36 +52,48 @@ const slides = [
     hp: "520 HP",
     torque: "600 Nm",
     fuel: "Electric",
-    transmission: "Single-speed",
-    anim: "a4"
+    transmission: "Single-speed"
+  },
+
+  /* ✅ NEW CARS ADDED */
+  {
+    img: "/car-5.avif",
+    title: "Power Drive",
+    model: "Turbo ZX",
+    price: "₹80 Lakh",
+    accel: "3.4 sec",
+    speed: "270 km/h",
+    range: "510 km",
+    hp: "470 HP",
+    torque: "580 Nm",
+    fuel: "Petrol",
+    transmission: "Automatic"
   },
   {
     img: "/car-6.avif",
-    title: "Circle Beast",
-    model: "Orbit GT",
-    price: "₹95 Lakh",
-    accel: "3.3 sec",
-    speed: "290 km/h",
-    range: "530 km",
-    hp: "510 HP",
-    torque: "610 Nm",
+    title: "Dynamic Force",
+    model: "Velocity X",
+    price: "₹92 Lakh",
+    accel: "3.2 sec",
+    speed: "285 km/h",
+    range: "525 km",
+    hp: "500 HP",
+    torque: "600 Nm",
     fuel: "Hybrid",
-    transmission: "Automatic",
-    anim: "a1"
+    transmission: "Automatic"
   },
   {
-    img: "/car-2.jpg",
-    title: "Storm Machine",
-    model: "Storm X",
-    price: "₹85 Lakh",
-    accel: "3.5 sec",
-    speed: "270 km/h",
-    range: "500 km",
-    hp: "480 HP",
-    torque: "590 Nm",
-    fuel: "Petrol",
-    transmission: "Automatic",
-    anim: "a2"
+    img: "/pic-3.avif",
+    title: "Next Gen Motion",
+    model: "Future S",
+    price: "₹1.1 Cr",
+    accel: "3.0 sec",
+    speed: "295 km/h",
+    range: "550 km",
+    hp: "530 HP",
+    torque: "620 Nm",
+    fuel: "Electric",
+    transmission: "Single-speed"
   }
 ];
 
@@ -94,41 +103,51 @@ export default function Home() {
   useEffect(() => {
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % slides.length);
-    }, 3500);
+    }, 4000);
 
     return () => clearInterval(timer);
   }, []);
 
   return (
-    <div className="main">
-      <section className="hero">
+    <div className="hero">
+      <div className="carousel">
 
-        {slides.map((s, i) => (
-          <div
-            key={i}
-            className={`slide ${s.anim} ${i === index ? "active" : ""}`}
-          >
-            <img src={s.img} alt="" />
+        {slides.map((s, i) => {
+          const position =
+            i === index
+              ? "active"
+              : i === (index - 1 + slides.length) % slides.length
+              ? "left"
+              : i === (index + 1) % slides.length
+              ? "right"
+              : "hidden";
 
-            <div className="content">
-              <h1>{s.title}</h1>
-              <h2>{s.model}</h2>
-              <p className="price">{s.price}</p>
+          return (
+            <div key={i} className={`card ${position}`}>
+              <img src={s.img} alt="" />
 
-              <div className="specs">
-                <div>⚡ {s.accel}</div>
-                <div>🏎 {s.speed}</div>
-                <div>🔋 {s.range}</div>
-                <div>💪 {s.hp}</div>
-                <div>🛠 {s.torque}</div>
-                <div>⛽ {s.fuel}</div>
-                <div>⚙ {s.transmission}</div>
+              <div className="overlay"></div>
+
+              <div className="content">
+                <h1>{s.title}</h1>
+                <h2>{s.model}</h2>
+                <p className="price">{s.price}</p>
+
+                <div className="specs">
+                  <span>⚡ {s.accel}</span>
+                  <span>🏎 {s.speed}</span>
+                  <span>🔋 {s.range}</span>
+                  <span>💪 {s.hp}</span>
+                  <span>🛠 {s.torque}</span>
+                  <span>⛽ {s.fuel}</span>
+                  <span>⚙ {s.transmission}</span>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
 
-      </section>
+      </div>
     </div>
   );
 }
